@@ -1,0 +1,174 @@
+.header {
+  background-color: rgba(255, 255, 255, 0.88);
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(8px);
+}
+
+.header nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  gap: 2rem;
+}
+
+.header nav ul li {
+  margin: 0;
+  position: relative;
+}
+
+.header nav ul li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 600;
+  transition:
+    color 0.28s ease,
+    transform 0.28s ease;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.header nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.32s ease;
+}
+
+.header nav ul li a:hover::after {
+  width: 100%;
+}
+
+.header nav ul li a:hover {
+  color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.logo h1 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 3px rgba(12, 18, 28, 0.06);
+}
+
+/* Auth Buttons Styling */
+.auth-buttons {
+  margin-left: 2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-signin,
+.btn-signup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.btn-signin {
+  color: var(--primary-color);
+  background-color: rgba(14, 165, 164, 0.06);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-signin:hover {
+  background-color: rgba(14, 165, 164, 0.12);
+  transform: translateY(-3px);
+  color: var(--primary-hover);
+  box-shadow: 0 6px 18px rgba(14, 165, 164, 0.12);
+}
+.btn-signup {
+  color: white;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border: none;
+}
+
+.btn-signup:hover {
+  background: linear-gradient(90deg, var(--primary-hover), var(--accent-hover));
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(14, 165, 164, 0.12);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .header nav ul {
+    gap: 1.5rem;
+  }
+
+  .auth-buttons {
+    margin-left: 1.5rem;
+    gap: 0.8rem;
+  }
+
+  .btn-signin,
+  .btn-signup {
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .header nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: 1rem;
+  }
+
+  .auth-buttons {
+    margin: 1rem 0 0 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-signin,
+  .btn-signup {
+    flex: 1;
+    justify-content: center;
+    max-width: 200px;
+    padding: 0.8rem 1.2rem;
+  }
+}
